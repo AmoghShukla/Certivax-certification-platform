@@ -4,7 +4,7 @@ A scalable enterprise-grade certification and licensure management platform buil
 
 ---
 
-# 🚀 Overview
+# Overview
 
 CertivaX is a modern backend platform designed for organizations that manage professional certifications, examinations, licensure renewals, and continuing education compliance.
 
@@ -14,7 +14,7 @@ Built with production-grade backend engineering practices, the system follows cl
 
 ---
 
-# ✨ Features
+# Features
 
 ## Certification Management
 - Create and manage certification programs
@@ -78,40 +78,145 @@ Built with production-grade backend engineering practices, the system follows cl
 # 📂 Project Structure
 
 ```bash
+```bash
 certivax-certification-platform/
 │
 ├── app/
+│   │
 │   ├── api/
+│   │   ├── dependencies/
+│   │   │   ├── auth.py
+│   │   │   ├── permissions.py
+│   │   │   └── common.py
+│   │   │
 │   │   ├── routes/
-│   │   └── dependencies/
+│   │   │   ├── auth/
+│   │   │   │   ├── login.py
+│   │   │   │   ├── register.py
+│   │   │   │   └── refresh_token.py
+│   │   │   │
+│   │   │   ├── users/
+│   │   │   │   ├── create_user.py
+│   │   │   │   ├── update_user.py
+│   │   │   │   └── get_users.py
+│   │   │   │
+│   │   │   ├── certifications/
+│   │   │   │   ├── create_certification.py
+│   │   │   │   ├── update_certification.py
+│   │   │   │   └── get_certifications.py
+│   │   │   │
+│   │   │   ├── examinations/
+│   │   │   │   ├── schedule_exam.py
+│   │   │   │   ├── allocate_slot.py
+│   │   │   │   └── results.py
+│   │   │   │
+│   │   │   ├── licensure/
+│   │   │   │   ├── create_license.py
+│   │   │   │   ├── renew_license.py
+│   │   │   │   └── verify_license.py
+│   │   │   │
+│   │   │   ├── moc/
+│   │   │   │   ├── credits.py
+│   │   │   │   ├── cycles.py
+│   │   │   │   └── recertification.py
+│   │   │   │
+│   │   │   └── health/
+│   │   │       └── health_check.py
+│   │   │
+│   │   └── router.py
 │   │
 │   ├── core/
 │   │   ├── config/
+│   │   │   ├── settings.py
+│   │   │   └── environment.py
+│   │   │
+│   │   ├── database/
+│   │   │   ├── session.py
+│   │   │   ├── base.py
+│   │   │   └── connection.py
+│   │   │
 │   │   ├── security/
-│   │   └── database/
+│   │   │   ├── hashing.py
+│   │   │   ├── jwt_handler.py
+│   │   │   ├── oauth.py
+│   │   │   └── permissions.py
+│   │   │
+│   │   └── constants/
+│   │       ├── roles.py
+│   │       └── status.py
 │   │
 │   ├── models/
+│   │   ├── user.py
+│   │   ├── role.py
+│   │   ├── certification.py
+│   │   ├── examination.py
+│   │   ├── licensure.py
+│   │   ├── moc.py
+│   │   └── audit_log.py
 │   │
 │   ├── schemas/
+│   │   ├── auth/
+│   │   ├── users/
+│   │   ├── certifications/
+│   │   ├── examinations/
+│   │   ├── licensure/
+│   │   └── moc/
 │   │
 │   ├── repositories/
+│   │   ├── auth_repository.py
+│   │   ├── user_repository.py
+│   │   ├── certification_repository.py
+│   │   ├── examination_repository.py
+│   │   ├── licensure_repository.py
+│   │   └── moc_repository.py
 │   │
 │   ├── services/
+│   │   ├── auth_service.py
+│   │   ├── user_service.py
+│   │   ├── certification_service.py
+│   │   ├── examination_service.py
+│   │   ├── licensure_service.py
+│   │   ├── moc_service.py
+│   │   ├── email_service.py
+│   │   └── s3_service.py
 │   │
 │   ├── utilities/
+│   │   ├── logger.py
+│   │   ├── response.py
+│   │   ├── exceptions.py
+│   │   ├── pagination.py
+│   │   └── validators.py
+│   │
+│   ├── middleware/
+│   │   ├── authentication.py
+│   │   ├── logging.py
+│   │   └── error_handler.py
+│   │
+│   ├── tests/
+│   │   ├── unit/
+│   │   ├── integration/
+│   │   └── conftest.py
 │   │
 │   └── main.py
 │
 ├── alembic/
+│   ├── versions/
+│   ├── env.py
+│   └── script.py.mako
 │
-├── tests/
+├── scripts/
+│   ├── seed_data.py
+│   └── create_admin.py
 │
-├── requirements.txt
-│
-├── .env
-│
-└── README.md
-
+├── docs/
+│   ├── architecture.md
+│   ├── api_reference.md
+│   └── database_schema.md
+├── .env.example
+├── .gitignore
+├── pyproject.toml
+├── README.md
+```
 
 # Installation & Setup
 
